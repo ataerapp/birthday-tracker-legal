@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get Birthday Tracker</title>
+<meta name="description" content="Never forget the people you love. Free birthday calendar and reminders for iPhone and Android.">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--paper:#FAF7F0;--ink:#292321;--soft:#6A5C54;--coral:#B8432A;--line:#D9CEC3}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
+main{max-width:430px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 0;min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.icon{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 24px rgba(56,37,29,.18)}
+h1{font-size:30px;line-height:1.12;letter-spacing:-.6px;font-weight:800;margin:16px 0 6px;text-wrap:balance}
+p{color:var(--soft);text-wrap:balance}
+nav{width:100%;margin:20px 0 10px;display:grid;gap:10px}
+nav a{display:block;padding:17px 16px;border-radius:16px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--coral);color:var(--coral)}
+nav a.main{background:var(--coral);color:#fff}
+nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+small{font-size:14px;color:var(--soft)}small a{color:inherit}
+.app{width:78%;margin-top:22px;border:7px solid var(--ink);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;flex:1 1 0;min-height:220px;background:url(../app.webp) top/100% auto no-repeat var(--paper)}
+</style></head>
+<body><main>
+<img class="icon" src="../icon.png" alt="">
+<h1>Never forget the people you love</h1>
+<p>Birthday Tracker: free birthday calendar and reminders.</p>
+<nav>
+<a id="ios" href="https://apps.apple.com/app/id6838003081">Get it on the App Store</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.ataerapp.birthdaytracker&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dprofile">Get it on Google Play</a>
+</nav>
+<small id="hint">Works on iPhone and Android</small>
+<small><a href="https://ataerapp.github.io/birthday-tracker-legal/privacy.html">Privacy</a>: we count visits, without names or cookies</small>
+<div class="app" role="img" aria-label="The app showing a birthday in 3 days"></div>
+</main>
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const phone = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/mac/i.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'computer';
+  // Anonymous count only: no cookies, no name, a new random number each visit.
+  // text/plain on purpose: it needs no extra permission request first, so the count still leaves when the store opens.
+  const visit = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const count = (event, extra) => { try { fetch('https://eu.i.posthog.com/i/v0/e/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ api_key: 'phc_p4gvuwDMqwHCjuspWPtDfYUW7yAZ8pEzAjbszpXT6Wph', event, distinct_id: visit, properties: { source: 'instagram', phone, ...extra, env: /github\.io$/.test(location.hostname) ? 'web' : 'dev', $process_person_profile: false, $geoip_disable: true, $ip: '0.0.0.0' } }) }).catch(() => {}); } catch {} };
+  count('download_page_opened');
+  const links = { ios: document.getElementById('ios'), android: document.getElementById('android') };
+  for (const store in links) links[store].addEventListener('click', () => count('download_tapped', { store }));
+  if (phone === 'computer') { links.ios.className = links.android.className = 'main'; return; }
+  // On a phone: only the right store, opened by itself. The button stays in case the app they came from blocks it.
+  const mine = links[phone]; links[phone === 'ios' ? 'android' : 'ios'].remove(); mine.className = 'main';
+  let done; try { done = sessionStorage.getItem('sent'); } catch {}
+  if (done) return;
+  document.getElementById('hint').textContent = 'Opening it now. If not, tap the button.';
+  setTimeout(() => { try { sessionStorage.setItem('sent', '1'); } catch {} count('store_opened', { store: phone }); location.href = mine.href; }, 900);
+})();
+</script></body></html>
