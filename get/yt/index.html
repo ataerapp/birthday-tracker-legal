@@ -3,37 +3,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Get Birthday Tracker</title>
 <meta name="description" content="Never forget the people you love. Free birthday calendar and reminders for iPhone and Android.">
+<meta name="theme-color" content="#FB4B1E">
 <link rel="icon" href="../icon.png">
+<link rel="preload" href="../bold.woff2" as="font" crossorigin>
 <style>
-:root{--paper:#FAF7F0;--ink:#292321;--soft:#6A5C54;--coral:#B8432A;--line:#D9CEC3}
+@font-face{font-family:Bricolage;font-weight:800;font-display:swap;src:url(../bold.woff2)}
+:root{--orange:#FB4B1E;--cream:#FFF6EA;--ink:#2B1510;--flame:#FFD65C}
 *{box-sizing:border-box;margin:0}
-body{background:var(--paper);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
-main{max-width:430px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 0;min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.icon{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 24px rgba(56,37,29,.18)}
-h1{font-size:30px;line-height:1.12;letter-spacing:-.6px;font-weight:800;margin:16px 0 6px;text-wrap:balance}
-p{color:var(--soft);text-wrap:balance}
-nav{width:100%;margin:20px 0 10px;display:grid;gap:10px}
-nav a{display:block;padding:17px 16px;border-radius:16px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--coral);color:var(--coral)}
-nav a.main{background:var(--coral);color:#fff}
-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-small{font-size:14px;color:var(--soft)}small a{color:inherit}
-.app{width:78%;margin-top:22px;border:7px solid var(--ink);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;flex:1 1 0;min-height:220px;background:url(../app.webp) top/100% auto no-repeat var(--paper)}
+html{background:var(--cream)}
+body{background:var(--orange);color:var(--ink);font:500 17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-top:max(30px,env(safe-area-inset-top));overflow:hidden}
+h1{font:800 clamp(31px,10vw,64px)/.98 Bricolage,"Segoe UI",sans-serif;letter-spacing:-.035em;color:#fff;padding:0 16px}
+h1 span{display:block;white-space:nowrap}
+.sub{margin-top:12px;padding:0 20px;text-wrap:balance}
+nav{display:grid;gap:10px;width:min(100% - 40px,380px);margin-top:18px}
+nav a{display:block;padding:18px 16px 19px;border-radius:999px;background:var(--ink);color:#fff;font:800 20px/1.15 Bricolage,"Segoe UI",sans-serif;text-decoration:none;transition:transform .15s}
+nav a:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#hint{min-height:20px;margin-top:9px;font-size:14px}
+
+/* The phone is the candle on the cake. */
+.candle{position:relative;flex:1 0 190px;width:min(56vw,250px);margin-top:76px;animation:rise .7s cubic-bezier(.2,.9,.25,1.08) both}
+.phone{position:absolute;inset:0 0 -40px;border:7px solid var(--ink);border-bottom:0;border-radius:34px 34px 0 0;background:#FAF7F0 url(../app.webp) top/100% auto no-repeat}
+#flame{position:absolute;left:50%;top:-68px;width:64px;height:72px;margin-left:-32px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:light .35s .6s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% 100%}
+#flame svg{display:block;width:100%;height:100%;overflow:visible}
+#flame .fire{transform-origin:32px 58px;animation:flicker 1.7s 1s ease-in-out infinite alternate;transition:opacity .15s}
+#flame.out .fire{opacity:0}
+#flame .smoke{opacity:0}
+#flame.out .smoke{animation:smoke 1.3s ease-out}
+.cake{position:relative;z-index:2;width:100%;flex:none;margin-top:-6px}
+.cake svg{display:block;width:100%;height:clamp(74px,20vw,120px)}
+.cake p{background:var(--cream);font-size:13px;padding:2px 20px max(16px,env(safe-area-inset-bottom))}
+.cake a{color:inherit}
+canvas{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
+@keyframes rise{from{transform:translateY(70%)}}
+@keyframes light{from{transform:scale(0)}}
+@keyframes flicker{0%{transform:rotate(-3deg) scale(1,.97)}40%{transform:rotate(2deg) scale(.96,1.05)}70%{transform:rotate(-1deg) scale(1.03,.98)}100%{transform:rotate(3deg) scale(.98,1.04)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-38px)}}
+@media (min-width:700px){nav{grid-template-columns:1fr 1fr;width:520px}h1 span{display:inline}.candle{width:270px;min-height:330px}}
+@media (max-height:600px){main{padding-top:20px}.sub{margin-top:8px}nav{margin-top:12px}.candle{margin-top:72px}}
+@media (prefers-reduced-motion:reduce){.candle,#flame,#flame .fire{animation:none}}
 </style></head>
 <body><main>
-<img class="icon" src="../icon.png" alt="">
-<h1>Never forget the people you love</h1>
-<p>Birthday Tracker: free birthday calendar and reminders.</p>
+<h1><span>Never forget</span> <span>the people you love</span></h1>
+<p class="sub">Birthday Tracker. Free birthday calendar and reminders.</p>
 <nav>
 <a id="ios" href="https://apps.apple.com/app/id6838003081">Get it on the App Store</a>
 <a id="android" href="https://play.google.com/store/apps/details?id=com.ataerapp.birthdaytracker&amp;referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dprofile">Get it on Google Play</a>
 </nav>
-<small id="hint">Works on iPhone and Android</small>
-<small><a href="https://ataerapp.github.io/birthday-tracker-legal/privacy.html">Privacy</a>: we count visits, without names or cookies</small>
-<div class="app" role="img" aria-label="The app showing a birthday in 3 days"></div>
+<p id="hint">Works on iPhone and Android</p>
+<div class="candle">
+<button id="flame" aria-label="Blow out the candle"><svg viewBox="0 0 64 72" aria-hidden="true">
+<path d="M32 71V54" stroke="#2B1510" stroke-width="5" stroke-linecap="round"/>
+<path class="smoke" d="M32 48c-7-7 7-12 0-20s5-10 1-17" fill="none" stroke="#FFF6EA" stroke-width="4" stroke-linecap="round"/>
+<g class="fire"><path d="M33 2c4 13 18 20 18 36a19 19 0 0 1-38 0C13 26 27 19 33 2Z" fill="#FFD65C"/><path d="M33 26c2 7 9 10 9 18a10 10 0 0 1-20 0c0-7 8-10 11-18Z" fill="#FFF6EA"/></g>
+</svg></button>
+<div class="phone" role="img" aria-label="The app showing that Emma's birthday is in 3 days"></div>
+</div>
+<div class="cake"><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0h400v100H0Z" fill="#FB4B1E"/>
+<path d="M0 100V52c17 0 26-6 33-13 14 17 53 17 67 0 14 17 53 17 67 0 14 17 53 17 66 0 14 17 53 17 67 0 14 17 53 17 67 0 7 7 16 13 33 13v48Z" fill="#FFF6EA"/>
+<path d="M0 0h400v34c-15 11-26 8-33-6-14 21-53 21-67 0-14 21-53 21-67 0-13 21-52 21-66 0-14 21-53 21-67 0-14 21-53 21-67 0C26 42 15 45 0 34Z" fill="#FFF6EA"/>
+</svg><p><a href="https://ataerapp.github.io/birthday-tracker-legal/privacy.html">Privacy</a>: we count visits, without names or cookies</p></div>
 </main>
 <script>
 (() => {
-  const ua = navigator.userAgent;
+  const ua = navigator.userAgent, $ = (id) => document.getElementById(id);
   const phone = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/mac/i.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'computer';
   // Anonymous count only: no cookies, no name, a new random number each visit.
   // text/plain on purpose: it needs no extra permission request first, so the count still leaves when the store opens.
@@ -41,14 +76,33 @@ small{font-size:14px;color:var(--soft)}small a{color:inherit}
   const count = (event, extra) => { try { fetch('https://eu.i.posthog.com/i/v0/e/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify({ api_key: 'phc_p4gvuwDMqwHCjuspWPtDfYUW7yAZ8pEzAjbszpXT6Wph', event, distinct_id: visit, properties: { source: 'youtube', phone, ...extra, env: /github\.io$/.test(location.hostname) ? 'web' : 'dev', $process_person_profile: false, $geoip_disable: true, $ip: '0.0.0.0' } }) }).catch(() => {}); } catch {} };
   count('download_page_opened');
-  const links = { ios: document.getElementById('ios'), android: document.getElementById('android') };
+
+  // Tap the flame: it goes out, confetti, and it lights again.
+  const flame = $('flame'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  flame.addEventListener('click', () => {
+    if (flame.className) return;
+    flame.className = 'out'; setTimeout(() => { flame.className = ''; }, 2600);
+    if (calm) return;
+    const c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(devicePixelRatio, 2), r = flame.getBoundingClientRect();
+    c.width = innerWidth * d; c.height = innerHeight * d; c.style.cssText = `width:${innerWidth}px;height:${innerHeight}px;top:${scrollY}px`; document.querySelector('main').append(c); x.scale(d, d);
+    const bits = Array.from({ length: 70 }, (_, i) => ({ a: -Math.PI / 2 + (Math.random() - .5) * 2.3, v: 260 + Math.random() * 420, s: 6 + Math.random() * 7, w: Math.random() * 9 - 4, k: ['#FFD65C', '#FFF6EA', '#2B1510', '#FFB3C7'][i % 4] }));
+    const t0 = performance.now();
+    (function draw(now) {
+      const t = (now - t0) / 1000; x.clearRect(0, 0, innerWidth, innerHeight);
+      if (t > 2.4) return c.remove();
+      for (const b of bits) { x.save(); x.translate(r.x + 32 + Math.cos(b.a) * b.v * t, r.y + 36 + Math.sin(b.a) * b.v * t + 420 * t * t); x.rotate(b.w * t); x.globalAlpha = Math.min(1, (2.4 - t) * 2); x.fillStyle = b.k; x.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); x.restore(); }
+      requestAnimationFrame(draw);
+    })(t0);
+  });
+
+  const links = { ios: $('ios'), android: $('android') };
   for (const store in links) links[store].addEventListener('click', () => count('download_tapped', { store }));
-  if (phone === 'computer') { links.ios.className = links.android.className = 'main'; return; }
-  // On a phone: only the right store, opened by itself. The button stays in case the app they came from blocks it.
-  const mine = links[phone]; links[phone === 'ios' ? 'android' : 'ios'].remove(); mine.className = 'main';
+  if (phone === 'computer') return;
+  // On a phone: only the right store, opened by itself once the candle is lit. The button stays in case the app they came from blocks it.
+  const mine = links[phone]; links[phone === 'ios' ? 'android' : 'ios'].remove();
   let done; try { done = sessionStorage.getItem('sent'); } catch {}
-  if (done) return;
-  document.getElementById('hint').textContent = 'Opening it now. If not, tap the button.';
-  setTimeout(() => { try { sessionStorage.setItem('sent', '1'); } catch {} count('store_opened', { store: phone }); location.href = mine.href; }, 900);
+  if (done) { $('hint').textContent = 'Tap the flame and make a wish'; return; }
+  $('hint').textContent = 'Opening it now. If not, tap the button.';
+  setTimeout(() => { try { sessionStorage.setItem('sent', '1'); } catch {} count('store_opened', { store: phone }); location.href = mine.href; setTimeout(() => { $('hint').textContent = 'Tap the flame and make a wish'; }, 4000); }, 1500);
 })();
 </script></body></html>
